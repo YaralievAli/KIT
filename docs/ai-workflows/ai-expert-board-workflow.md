@@ -4,6 +4,14 @@ Use this workflow when KIT needs a coordinated multi-angle review of a page, fea
 
 This is a documentation and prompt workflow only. It does not create subagents, MCP servers, hooks, plugins, scripts, GitHub Actions, automation, or production actions.
 
+## Role Selection
+
+The orchestrator selects only roles whose expertise is relevant to the subject and affected risks. Do not invoke every role by default.
+
+Use the full board only for broad, high-risk releases or genuinely cross-functional audits. Security/privacy review is required when the task affects personal data, forms, analytics, consent, API, legal/privacy, secrets, Directus, integrations, or production/deploy risk. QA/release coverage should match the actual task and release scope.
+
+Optional selection does not remove specialized expertise. Apply every selected role using its full definition below.
+
 ## Roles
 
 ### Orchestrator
@@ -49,12 +57,12 @@ This is a documentation and prompt workflow only. It does not create subagents, 
 
 ## Review Order
 
-1. Orchestrator states scope, inputs, constraints, and whether this is review-only or implementation.
-2. SEO/GEO and conversion copy review the intent and content first.
-3. UX/UI and frontend quality review the visible and technical implementation.
-4. Security/privacy reviews only the areas affected by the task, with deeper detail for forms, analytics, API, legal/privacy, env, Directus, or deploy changes.
-5. QA/release reviewer checks verification gaps and release readiness.
-6. Orchestrator merges the findings and removes duplicates.
+1. Orchestrator states scope, inputs, constraints, task mode, selected roles, and why each role is relevant.
+2. Selected content/business roles review intent and claims before downstream implementation recommendations.
+3. Selected UX/UI and frontend roles review visible and technical evidence.
+4. Security/privacy reviews affected risk areas when selected under the role-selection rule.
+5. QA/release reviews verification and release readiness when relevant to the task scope.
+6. Orchestrator merges findings, removes duplicates, and reports any unreviewed domain that still needs specialist evidence.
 
 ## Merging Findings
 

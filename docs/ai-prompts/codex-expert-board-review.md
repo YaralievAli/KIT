@@ -5,56 +5,37 @@ Task type:
 review-only / audit-only.
 
 Mode:
-- Do not edit files.
-- Do not stage files.
-- Do not commit.
-- Do not push.
-- Do not deploy.
-- Do not touch production.
+- Do not edit or stage files, commit, push, deploy, touch production, or perform external writes.
 - Review-only and audit-only mean no file changes.
-- Plan Mode is separate and should be used only for broad/risky tasks or when the owner explicitly asks for a plan first.
-
-Context:
-KIT is a custom kitchen website for Saint Petersburg and Leningrad Region. Use AGENTS.md, docs/design/DESIGN.md, and relevant docs/ai-workflows/*.
 
 Subject to review:
 [INSERT PAGE / URL / ROUTE / PR / DIFF / FEATURE]
 
-Run a controlled expert-board review with these roles:
-1. Orchestrator.
-2. SEO/GEO specialist.
-3. Conversion copywriter.
-4. UX/UI design reviewer.
-5. Frontend quality reviewer.
-6. Security/privacy reviewer.
-7. QA/release reviewer.
+Evidence / source of truth:
+- [FILES, DIFF, URL, SCREENSHOTS, OWNER-SUPPLIED FACTS]
 
-Project rules:
-- no fake reviews, ratings, projects, counters, unsupported claims, or fake schema;
-- no doorway/thin pages;
-- no GA4/GTM or new trackers;
-- no WhatsApp CTA changes unless separately approved;
-- no partial Directus production content filling;
-- no production/deploy without the exact phrase `Разрешаю deploy на production`;
-- no git add .;
-- do not change analytics/API/legal/calculator/env/sitemap/package/config outside explicit scope.
+Read first:
+- `AGENTS.md`
+- `docs/ai-workflows/ai-expert-board-workflow.md`
+- `docs/ai-prompts/codex-lean-task-template.md`
+- [RELEVANT DOMAIN DOC]
 
-For each role, check:
-- findings with severity: Blocker / High / Medium / Low / Info;
-- evidence from file, route, screenshot, command, or content;
-- recommended fix or follow-up;
-- whether the issue is blocking or optional.
+Role selection:
+- The orchestrator selects only roles relevant to the subject and explains the selection.
+- Requested roles: [OPTIONAL ROLE LIST]
+- Use the full board only for broad, high-risk, genuinely cross-functional work.
+- Follow the role definitions, merging rules, and project guardrails in the expert-board workflow.
 
-The orchestrator must:
-- remove duplicates;
-- call out conflicts/tradeoffs;
-- prioritize actions by risk and business value;
-- avoid speculative or fake trust-signal recommendations;
-- produce an exact follow-up implementation prompt if changes are needed.
+Task-specific checks:
+- [QUESTIONS OR RISKS THIS REVIEW MUST COVER]
+
+Acceptance / validation:
+- Every finding has severity, evidence, impact, and a specific recommendation.
+- Distinguish blockers from optional improvements and identify verification gaps.
 
 Output:
 1. Verdict: accept / accept with notes / needs fixes / block.
-2. Role findings.
+2. Selected roles and role findings.
 3. Conflicts/tradeoffs.
 4. Top prioritized actions.
 5. Verification gaps.

@@ -15,6 +15,14 @@ Direct implementation is acceptable when:
 
 Review-only and audit-only mean no file changes. They do not automatically require Plan Mode unless the task is broad or the owner asks for it.
 
+## Plan Mode Approval Lifecycle
+
+1. When Plan Mode is appropriate, return the proposed plan before implementation.
+2. The owner either approves the plan or requests specific corrections.
+3. If corrections are requested, update the plan and wait for approval again.
+4. After explicit approval, execute the approved plan within the original task scope and guardrails. Do not restart the task, request a new full prompt, or produce another plan unless new evidence invalidates the plan, required scope must change, or a new approval boundary is encountered.
+5. Plan approval does not authorize production, staging, commit, push, external writes, permission expansion, or scope expansion.
+
 ## 2. Define Scope
 
 Every implementation task should state:
