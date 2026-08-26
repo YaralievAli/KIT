@@ -1,6 +1,6 @@
 # Project Status — KIT
 
-Last updated: 2026-06-21
+Last updated: 2026-08-26
 
 Maintainer note: this file is the current-state handoff for the repository. Replace content on update; do not append long history. History lives in Git, PRs, and releases. Verify facts against the repository before trusting them because this file can lag behind `main`.
 
@@ -16,8 +16,9 @@ Old roadmap/handoff files outside the repository are historical references and m
 
 ## Current repo state
 
-- Current `main` after PR #42: `e7b8ddf` — Merge PR #42 (CALC-GOV-1 Telegram-first calculator consistency).
+- Current `main`: `468f85a` — Merge PR #50 (AI routing/economy foundation).
 - Recent merged PRs:
+  - PR #50 — added advisory AI model/surface routing and economy guidance. It replaced stale fixed Fable/Claude/Codex role wording; no production or code behavior changed. See `docs/ai-workflows/ai-routing-and-economy.md`.
   - PR #35 — D1A: fixed stale facts in `README.md`, `docs/deploy.md`, and `docs/analytics-goals.md`.
   - PR #37 — D1B: strengthened `AGENTS.md` and added minimal `CLAUDE.md` pointer.
   - PR #38 — D1C: added `docs/STATUS.md` and `docs/DECISIONS.md`.
@@ -27,19 +28,20 @@ Old roadmap/handoff files outside the repository are historical references and m
   - PR #42 — CALC-GOV-1: made the public V2 calculator Telegram-first.
 - Production: `cac0908` / tag `v1.1.6` (owner-provided; requires server verification before relying on it for release decisions).
 - Production is behind repository `main` by changes merged after `cac0908`; verify current `main` and production state before release decisions.
-- No production deploy has been performed as part of the PR #40-#42 docs/code sequence in this status update.
+- No production deploy has been performed as part of the PR #40-#42 docs/code sequence or PR #50.
 - PR #34 is a one-file metadata change. The owner decided not to deploy it separately; it should ship with the next meaningful release.
 - Expected local state after sync: clean `main`, no uncommitted changes. If a mounted Linux/WSL view shows whole-file CRLF modifications, verify against Git blobs before treating the tree as dirty.
 
 ## Active phase
 
-Post-PR #42 cleanup and validation planning:
+Post-PR #50 cleanup and validation planning:
 
 - DESIGN-0 is completed and merged via PR #40.
 - DESIGN-1 is completed and merged via PR #41.
 - CALC-GOV-1 is completed and merged via PR #42.
 - The public V2 calculator is Telegram-first by default and in generic submit-failure copy.
 - WhatsApp remains selectable and accepted for compatibility.
+- The first August 2026 AI-workflow modernization foundation is complete: advisory model/surface routing is documented, and the stale fixed-role wording was replaced. No production or code behavior changed.
 - Production deploy remains out of scope unless the owner writes exactly: `Разрешаю deploy на production`.
 
 ## Recently completed context
@@ -50,8 +52,9 @@ Post-PR #42 cleanup and validation planning:
   - `/uglovye-kuhni`
   - `/pryamye-kuhni`
   - `/sovremennye-kuhni`
-- v1.1.6 — AI workflow docs foundation and homepage H1 fix; deployed.
+- v1.1.6 — earlier AI workflow documentation foundation and homepage H1 fix; deployed.
 - PR #32 — 7AI-3 expert board / SEO-GEO / local SEO docs.
+- PR #50 — AI routing/economy foundation; see `docs/ai-workflows/ai-routing-and-economy.md`.
 - FABLE-1 audits completed in conversation:
   - instruction architecture audit;
   - design feasibility review;
@@ -59,7 +62,7 @@ Post-PR #42 cleanup and validation planning:
 
 ## Next planned steps
 
-1. Local cleanup after PR #42 if not done yet.
+1. AI prompt/workflow consolidation as a separate later PR. It requires a traceability table and owner approval before changing existing prompt templates.
 2. PRICING validation owner task before making the calculator more commercially prominent:
    - minimum project price;
    - base cabinet/per-meter values;
@@ -85,7 +88,6 @@ Post-PR #42 cleanup and validation planning:
 7. HERO-TRUST / homepage V9.1.1 implementation later, not before calculator/pricing trust is safe.
 8. SEO — Phase 7SEO-2A current-copy SEO/GEO audit, review-only first.
 9. QA — browser QA foundation for route smoke, viewports, and no real lead submission.
-10. D1D — evaluate consolidation of `docs/ai-workflows/` and `docs/ai-prompts/` later only after separate review, traceability table, and owner approval.
 
 ## Pending production notes
 
