@@ -18,16 +18,37 @@ Use for:
 
 Do not use for obvious one-line fixes or small text edits unless the owner asks.
 
-## Chain
+## Modes
+
+### PLAN-ONLY / SPEC-FIRST
+
+The decision-complete plan is the final task deliverable. After returning it, stop: do not edit files or automatically begin implementation. Owner acceptance approves the planning artifact only; implementation requires a separate implementation request with its own scope and permissions.
+
+### PLAN MODE BEFORE IMPLEMENTATION
+
+The plan is an intermediate approval gate inside an implementation task. Use the approval lifecycle in `docs/ai-workflows/codex-implementation-workflow.md`: plan, owner approval or corrections, then implementation after explicit approval within the original authorized scope.
+
+Plan approval never independently grants production, staging, commit, push, destructive actions, external writes, permission expansion, or scope expansion.
+
+## Planning Chain
 
 ```text
-1. Requirements
-2. Design
-3. Tasks
-4. Implementation
-5. Verification
-6. PR summary
+1. Evidence and requirements
+2. Ambiguity resolution
+3. Design and architecture
+4. Risk assessment
+5. Implementation sequence
+6. Validation plan
 ```
+
+Only an implementation task with the required approvals continues from this plan into repository changes.
+
+## Evidence And Ambiguity
+
+- Inspect the relevant files, routes, screenshots, requirements, and owner-supplied facts.
+- Separate verified facts from assumptions and recommendations.
+- Resolve material ambiguity before making the plan decision-complete.
+- Identify any owner decision that blocks safe implementation.
 
 ## Requirements
 
@@ -49,6 +70,14 @@ Explain:
 - SEO/security/privacy implications;
 - how the result will be verified.
 
+## Risk Assessment
+
+Identify:
+- likely failure modes and regressions;
+- safety, privacy, SEO, UX, or operational risks relevant to the task;
+- dependencies and approval boundaries;
+- rollback or follow-up needs.
+
 ## Tasks
 
 Break work into small, checkable steps:
@@ -60,15 +89,11 @@ Break work into small, checkable steps:
 
 ## Implementation
 
-During implementation:
-- change only agreed files;
-- do not touch unrelated dirty files;
-- do not run production actions;
-- do not use `git add .`;
-- do not fix unrelated problems;
-- do not add fake claims/schema.
+Implementation is not part of a `PLAN-ONLY / SPEC-FIRST` task. When the approved task mode includes implementation, follow `AGENTS.md` and `docs/ai-workflows/codex-implementation-workflow.md` rather than duplicating the implementation lifecycle here.
 
-## Verification
+## Verification Planning
+
+Define checks appropriate to the planned change. Running them belongs to the later implementation task unless the current task explicitly authorizes read-only verification.
 
 For SEO pages:
 - route returns 200 locally;
@@ -93,9 +118,3 @@ For backend/API:
 - no secret logging;
 - no PII leakage;
 - error paths checked.
-
-## Plan Mode
-
-Plan Mode should be requested for broad, risky, architecture, security, production, SEO strategy, or ambiguous tasks, or when the owner explicitly asks for a plan first.
-
-Review-only and audit-only mean no file changes. They do not automatically require Plan Mode.
