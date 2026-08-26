@@ -1,55 +1,60 @@
 # Safe AI Command Workflow
 
-Use AI commands and slash-style prompts as helpers for analysis, planning, and scoped implementation, not as autonomous agents for dangerous operations.
+Use this workflow for command and action authorization boundaries and shell safety. General task structure belongs in `docs/ai-prompts/codex-lean-task-template.md`; the repository implementation lifecycle belongs in `docs/ai-workflows/codex-implementation-workflow.md`.
 
-## Principle
+## Action Authorization
 
-Guide, verify, and execute only when scoped. Do not hide risky actions inside broad prompts.
+Treat these actions as independent permissions:
+- file edits;
+- staging;
+- commit;
+- push;
+- merge;
+- deploy;
+- destructive commands;
+- secret or environment mutation;
+- external writes;
+- permission expansion;
+- scope expansion.
 
-## AI May
+An action may proceed only when it is explicitly authorized and in scope. If it is not, stop before performing it. Authorization for one action does not authorize any other action.
 
-- analyze code;
-- inspect diffs;
-- propose plans;
-- write reviews;
-- create checklists;
-- identify risks;
-- suggest commands for manual production use;
-- implement scoped local changes when explicitly allowed.
+Review-only and audit-only do not authorize file edits or Git mutations. File-edit authorization does not authorize staging. Staging does not authorize commit, commit does not authorize push, and push does not authorize merge.
 
-## AI Must Not
+Use selective staging only when staging is authorized. Never use `git add .`.
 
-- deploy to production without the exact owner phrase;
-- run server mutation commands without explicit production permission;
-- change secrets/env;
-- auto-merge;
-- auto-push to `main`;
-- run destructive commands without explicit approval;
-- conceal risky shell behavior inside long scripts.
+Production remains independently governed by the exact owner phrase in `AGENTS.md`; no other approval substitutes for it.
 
-## Good Prompt Shapes
+## Destructive Actions
+
+- Require explicit authorization appropriate to the exact destructive action and target.
+- Verify the resolved target before recursive delete, move, database mutation, migration, reset, or replacement.
+- Do not conceal destructive behavior inside broad shell commands, scripts, generated command strings, or unrelated operations.
+- Stop when the target, impact, rollback path, or authorization is ambiguous.
+
+## External Writes And Permissions
+
+- Read access does not imply write access.
+- Sending or publishing, and creating, changing, or deleting external records, require explicit task-specific authorization.
+- Installing apps/plugins, expanding permissions, or granting access requires separate explicit authorization.
+- Preparing or previewing an external action does not authorize executing it.
+
+## Safe Authorization Examples
 
 ```md
-Review-only. Do not modify files.
-Analyze the diff and report risks.
+Review the listed files. Do not edit or perform Git mutations.
 ```
 
 ```md
-Plan Mode first. Do not modify files until the plan is approved.
+Edit only the listed files. Do not stage, commit, or push.
 ```
 
 ```md
-Implementation allowed, only for the files listed below.
-Do not run production commands.
-Do not commit or push.
+Stage only the listed files. Do not commit or push.
 ```
 
-Commit/push prompts are acceptable only when explicitly scoped:
-
 ```md
-Commit only the listed files.
-Do not use git add .
-Do not push.
+Prepare the external change and stop before sending or publishing it.
 ```
 
 ## Shell Safety
@@ -65,32 +70,8 @@ git --no-pager log -1 --oneline
 
 If a pager opens, press `q`.
 
-## Review-Only Template
+Prefer non-destructive inspection before mutation. Keep risky operations visible and separate rather than embedding them in a long compound command.
 
-```md
-Mode:
-- Review-only.
-- Do not modify files.
-- Do not run production commands.
-- Do not commit.
-- Do not push.
+## Manual-First
 
-Task:
-- Analyze [specific scope].
-- Report findings with severity, file paths, and recommended fixes.
-```
-
-## Implementation Template
-
-```md
-Mode:
-- Implementation allowed.
-- Keep changes limited to listed files/areas.
-- Do not run production commands.
-- Do not use git add .
-- Do not commit unless explicitly asked.
-
-Verification:
-- Run relevant local checks.
-- Report commands and results.
-```
+The choice between owner/manual action and AI assistance is governed by `docs/ai-workflows/ai-routing-and-economy.md` and `docs/DECISIONS.md`. AI assistance does not change authorization boundaries.

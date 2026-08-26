@@ -1,49 +1,38 @@
 # Codex Prompt - Spec-First Feature Plan
 
 ```md
-Mode:
-- Plan first.
-- Do not modify files.
-- Do not commit.
-- Do not push.
-- Do not run production/deploy commands.
-- Do not use git add .
+Task type / mode:
+PLAN-ONLY / SPEC-FIRST
 
-Context:
-KIT is a custom kitchen website. Use spec-driven planning for broad/risky work before implementation.
+Goal:
+[DESCRIBE THE FEATURE OR DECISION THAT NEEDS A DECISION-COMPLETE PLAN]
 
-Feature/task:
-[DESCRIBE FEATURE]
+Evidence / source of truth:
+- [FILES, ROUTES, SCREENSHOTS, REQUIREMENTS, OWNER-SUPPLIED FACTS]
 
-Constraints:
-- No production/deploy actions.
-- No fake reviews, ratings, guarantees, counters, Product/Offer/Review/AggregateRating schema.
-- Do not touch analytics/API/legal/calculator/Directus/env outside scope.
+Read first:
+- `AGENTS.md`
+- `docs/ai-prompts/codex-lean-task-template.md`
+- `docs/ai-workflows/spec-driven-development-workflow.md`
+- [RELEVANT DOMAIN DOC]
 
-Create a decision-complete plan covering:
-1. Requirements:
-   - goal;
-   - in scope;
-   - out of scope;
-   - definition of done.
-2. Design:
-   - architecture;
-   - affected routes/components/data;
-   - UX/content approach;
-   - SEO/privacy/security considerations.
-3. Tasks:
-   - small implementation steps;
-   - files likely involved.
-4. Verification:
-   - typecheck/lint/build;
-   - browser checks;
-   - SEO/schema checks if SEO;
-   - security/privacy checks if forms/API/analytics.
-5. Risks:
-   - likely breakpoints;
-   - rollback or follow-up notes.
+Scope:
+- Affected areas: [FILES / ROUTES / SYSTEMS]
+- Boundaries: [WHAT THE PLAN MUST NOT EXPAND INTO]
 
-Output:
-- Proposed plan only.
-- No code changes.
+Non-goals:
+- [OUTCOMES THIS PLANNING TASK MUST NOT PURSUE]
+
+Task-specific constraints / questions:
+- [FEATURE-SPECIFIC CONSTRAINTS, ASSUMPTIONS, OR OPEN DECISIONS]
+
+Plan-only semantics:
+- The decision-complete plan is the final deliverable of this task.
+- Do not edit or stage files, commit, push, deploy, or perform external writes.
+- Completing or approving this plan does not automatically start implementation.
+- Implementation requires a separate implementation request with its own scope and permissions.
+
+Required output:
+- A decision-complete plan suitable for a later implementation task, following the spec-driven workflow.
+- Include evidence, resolved assumptions, scope, design decisions, risks, implementation sequence, validation plan, and any unresolved owner decisions.
 ```
