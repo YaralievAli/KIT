@@ -46,6 +46,6 @@ Durable owner-decision log. Record only decisions actually made by the owner or 
 
 ## AI workflow
 
-- **Model roles:** Fable/Claude are used for strategic audits, instruction architecture, design feasibility, review, and QA. Codex is used for narrow scoped implementation. Do not spend Fable/Codex time on trivial git/admin tasks when the owner can do them safely.
+- **Use advisory model and surface routing.** Follow `docs/ai-workflows/ai-routing-and-economy.md`. Provider and model names are operational guidance, not permanent architecture. Choose based on risk, ambiguity, evidence needs, cost of error, and expected benefit from deeper reasoning. Prefer lightweight models or tools for bounded mechanical work when they are sufficient, and reserve stronger models for work where they materially improve the outcome. Manual-first remains appropriate for simple owner-controlled Git, admin, and approval operations.
 - **Large prompts/ТЗ for Codex are provided as downloadable files**, not pasted as long inline markdown blocks.
 - **FABLE-1 cleanup order:** D1A → D1B → D1C → D1D. Workflow/prompt consolidation (D1D) must not be rushed and requires a traceability table.
